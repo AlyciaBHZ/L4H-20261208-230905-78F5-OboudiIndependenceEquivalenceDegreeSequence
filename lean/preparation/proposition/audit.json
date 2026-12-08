@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Mathlib Connected requires a nonempty vertex type, so the tree hypotheses exclude n = 0. The one-vertex tree and equal graphs are included. The coefficient for the empty set is 1 and cardinalities above n are 0.",
+      "clause": "same-order-trees",
+      "conclusion": "For each such pair, the equality of independence polynomials implies equality of complete nonincreasing degree sequences.",
+      "definitions": "The shared Fin n fixes both orders and IsTree is connectedness and acyclicity.",
+      "dependencies": "Mathlib SimpleGraph.IsTree, SimpleGraph.indepSetFinset and SimpleGraph.degree, finite sums in Polynomial ℝ, and List.ofFn and List.mergeSort.",
+      "hypotheses": "Each quantified graph must be a connected acyclic simple graph on the same vertex type Fin n. Connectedness entails nonemptiness, and the type imposes the common vertex count.",
+      "nonvacuity": "The one-vertex tree paired with itself satisfies both tree premises and polynomial equality. The two ten-vertex trees in Beaton and Cameron, Figure 15 and the following paragraph, satisfy these premises while their maximum degrees differ.",
+      "quantifiers": "One shared natural number n and two simple graphs on Fin n. Every n-vertex finite simple tree can be relabeled on Fin n, preserving independent-set counts and degrees.",
+      "scope_and_credit": "Question 2 asks for the full degree sequence under equality of independence polynomials for arbitrary equal-order trees. Question 1 asks for a strict order comparison from lexicographically ordered degree sequences. The comparability, chain-length and starlike conjectures ask distinct questions. Mohammad Reza Oboudi posed Question 2 in arXiv:1303.3222v1 (13 March 2013). Iain Beaton and Ben Cameron answered it negatively in arXiv:2006.05511v1 (9 June 2020), §4, Question 4.2 and Figure 15, pp. 19–20. The answer is retained in v2 (28 June 2022).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib Connected requires a nonempty vertex type, so the tree hypotheses exclude n = 0. The one-vertex tree and equal graphs are included. The coefficient for the empty set is 1 and cardinalities above n are 0.",
+      "clause": "independence-polynomial-equality",
+      "conclusion": "Under this equality, the target requires equality of the sorted list of all n vertex degrees, including all multiplicities.",
+      "definitions": "Finset.range (n + 1) includes all sizes 0 to n. Each coefficient is the cardinality of indepSetFinset at that size, cast faithfully to ℝ.",
+      "dependencies": "Mathlib SimpleGraph.IsTree, SimpleGraph.indepSetFinset and SimpleGraph.degree, finite sums in Polynomial ℝ, and List.ofFn and List.mergeSort.",
+      "hypotheses": "The two trees of common order n are required to have equal polynomials in Polynomial ℝ. The original counting coefficients embed injectively into ℝ.",
+      "nonvacuity": "The one-vertex tree paired with itself satisfies both tree premises and polynomial equality. The two ten-vertex trees in Beaton and Cameron, Figure 15 and the following paragraph, satisfy these premises while their maximum degrees differ.",
+      "quantifiers": "The premise concerns the two universally quantified graphs on Fin n, and equality as polynomials compares the coefficients at every natural index.",
+      "scope_and_credit": "Question 2 asks for the full degree sequence under equality of independence polynomials for arbitrary equal-order trees. Question 1 asks for a strict order comparison from lexicographically ordered degree sequences. The comparability, chain-length and starlike conjectures ask distinct questions. Mohammad Reza Oboudi posed Question 2 in arXiv:1303.3222v1 (13 March 2013). Iain Beaton and Ben Cameron answered it negatively in arXiv:2006.05511v1 (9 June 2020), §4, Question 4.2 and Figure 15, pp. 19–20. The answer is retained in v2 (28 June 2022).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib Connected requires a nonempty vertex type, so the tree hypotheses exclude n = 0. The one-vertex tree and equal graphs are included. The coefficient for the empty set is 1 and cardinalities above n are 0.",
+      "clause": "degree-sequence-equality",
+      "conclusion": "The full nonincreasing lists of n degrees agree term for term. Since both lists are sorted, this is equivalent to equality of the degree multisets.",
+      "definitions": "List.ofFn lists one degree for each vertex. mergeSort with b ≤ a gives the uniquely sorted nonincreasing list, including repeated values.",
+      "dependencies": "Mathlib SimpleGraph.IsTree, SimpleGraph.indepSetFinset and SimpleGraph.degree, finite sums in Polynomial ℝ, and List.ofFn and List.mergeSort.",
+      "hypotheses": "The two graphs are connected and acyclic, have the same finite order, and have equal independence polynomials.",
+      "nonvacuity": "The one-vertex tree paired with itself satisfies both tree premises and polynomial equality. The two ten-vertex trees in Beaton and Cameron, Figure 15 and the following paragraph, satisfy these premises while their maximum degrees differ.",
+      "quantifiers": "The conclusion holds for every admissible pair if the positive assertion holds.",
+      "scope_and_credit": "Question 2 asks for the full degree sequence under equality of independence polynomials for arbitrary equal-order trees. Question 1 asks for a strict order comparison from lexicographically ordered degree sequences. The comparability, chain-length and starlike conjectures ask distinct questions. Mohammad Reza Oboudi posed Question 2 in arXiv:1303.3222v1 (13 March 2013). Iain Beaton and Ben Cameron answered it negatively in arXiv:2006.05511v1 (9 June 2020), §4, Question 4.2 and Figure 15, pp. 19–20. The answer is retained in v2 (28 June 2022).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "194855f0096feddf63c32bd492080f639073dbad2d14544cf18fab0dde0f8b50",
+  "repository": "lean4human/L4H-20261208-230905-78F5-OboudiIndependenceEquivalenceDegreeSequence",
+  "reviewer_operation": "site-review-yvhZEV6QN1hqv3bZfGpyjKSxzQvblWm2cd3gU1ciNRk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Mohammad Reza Oboudi, arXiv:1303.3222v1 (13 March 2013), §6, Question 2, p. 15. The preceding paragraph defines the nonincreasing degree sequence. Section 1, pp. 1–2, defines the order, independent sets, independence polynomial and vertex degree. The frozen manuscript and official Target.lean express the entire original Question 2 in the positive direction. Question 2 asks for the full degree sequence under equality of independence polynomials for arbitrary equal-order trees. Question 1 asks for a strict order comparison from lexicographically ordered degree sequences. The comparability, chain-length and starlike conjectures ask distinct questions. Mohammad Reza Oboudi posed Question 2 in arXiv:1303.3222v1 (13 March 2013). Iain Beaton and Ben Cameron answered it negatively in arXiv:2006.05511v1 (9 June 2020), §4, Question 4.2 and Figure 15, pp. 19–20. The answer is retained in v2 (28 June 2022). Direct enumeration of each ten-vertex tree gives the common coefficient list 1, 10, 36, 59, 45, 13, followed by zeros, and maximum degrees 4 and 3. The journal edition of the Beaton–Cameron article retains the negative answer in §3, Question 3 and Figure 14, printed p. 42, and the infinite family in Theorem 15, p. 43.",
+  "source_digest": "3dd1f24eb44f75bc5c270ae9684d226fb24156e2a0d0928e3c759aa677b4a6a6",
+  "target_id": "proposition"
+}

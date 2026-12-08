@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $T_1$ and $T_2$ be finite simple trees of order $n$.",
+      "id": "same-order-trees",
+      "lean_fragment": "∀ (n : ℕ) (T₁ T₂ : SimpleGraph (Fin n)),\n    T₁.IsTree → T₂.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If their independence polynomials are equal, $I(T_1,x)=I(T_2,x)$,",
+      "id": "independence-polynomial-equality",
+      "lean_fragment": "oboudiIndependencePolynomial T₁ = oboudiIndependencePolynomial T₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must their nonincreasing degree sequences be equal, $D_{T_1}=D_{T_2}$?",
+      "id": "degree-sequence-equality",
+      "lean_fragment": "oboudiDegreeSequence T₁ = oboudiDegreeSequence T₂",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c333dc315bad4eb919db6c42519a5cd2c3b8a19d",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether two equal-order finite simple trees with the same independence polynomial must have the same full degree multiset. Figure 15 gives a pair with different maximum degrees.",
+      "credit": "Mohammad Reza Oboudi posed Question 2 in arXiv:1303.3222v1 (13 March 2013). Iain Beaton and Ben Cameron answered it negatively in arXiv:2006.05511v1 (9 June 2020), §4, Question 4.2 and Figure 15, pp. 19–20. The answer is retained in v2 (28 June 2022). The journal edition retains the answer in §3, Question 3, Figure 14 and Theorem 15, pp. 42–43.",
+      "motivation": "Oboudi compares tree degree data with an order induced by the independence polynomial. Question 2 asks which degree data the polynomial determines.",
+      "statement": "For every positive integer $n$, let $T_1$ and $T_2$ be finite simple trees of order $n$. If their independence polynomials are equal, $I(T_1,x)=I(T_2,x)$, must their nonincreasing degree sequences be equal, $D_{T_1}=D_{T_2}$?",
+      "title": "Oboudi’s Question 2 on degree sequences of independence-equivalent trees"
+    },
+    "zh": {
+      "contribution": "本题询问同阶有限简单树的独立多项式相等是否推出完整度序列相等。图 15 的反例中，两棵树的最大度已经不同。",
+      "credit": "Mohammad Reza Oboudi 在 2013 年 3 月 13 日的预印本 arXiv:1303.3222v1 第 6 节提出问题 2。Iain Beaton 与 Ben Cameron 在 2020 年 6 月 9 日的 arXiv:2006.05511v1 第 4 节问题 4.2 后给出否定回答，见第 19–20 页及图 15。2022 年 6 月 28 日的 v2 保留该反例。 期刊版第 3 节问题 3、图 14 和定理 15 保留该答复，见第 42–43 页。",
+      "motivation": "Oboudi 比较了树的度序列和独立多项式诱导的图序，并询问独立多项式能确定哪些度信息。",
+      "statement": "对任意正整数 $n$，设 $T_1$ 和 $T_2$ 是两棵 $n$ 阶有限简单树。若它们的独立多项式相等，即 $I(T_1,x)=I(T_2,x)$，它们的非递增度序列是否必定相同，即 $D_{T_1}=D_{T_2}$？",
+      "title": "Oboudi 问题 2：独立等价树的度序列"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-230905-78F5-OboudiIndependenceEquivalenceDegreeSequence",
+  "review_scope": {
+    "boundary_cases": "Mathlib Connected requires a nonempty vertex type, so the tree hypotheses exclude n = 0. The one-vertex tree and equal graphs are included. The coefficient for the empty set is 1 and cardinalities above n are 0.",
+    "correspondence": {
+      "conclusion": "Their complete nonincreasing degree sequences are equal.",
+      "correspondence": "The frozen manuscript and bilingual publication state the same implication. The Lean proposition quantifies over all shared finite orders and all pairs of trees, with exactly the stated polynomial premise and degree-sequence conclusion.",
+      "definitions": "The coefficient of x^r is the number of independent r-vertex subsets, including r = 0. The degree sequence lists all neighbor counts in nonincreasing order with multiplicity.",
+      "hypotheses": "The two graphs are connected and acyclic, have the same finite order, and have equal independence polynomials.",
+      "reviewer": "site-review-yvhZEV6QN1hqv3bZfGpyjKSxzQvblWm2cd3gU1ciNRk",
+      "scope": "Question 2 asks for the full degree sequence under equality of independence polynomials for arbitrary equal-order trees. Question 1 asks for a strict order comparison from lexicographically ordered degree sequences. The comparability, chain-length and starlike conjectures ask distinct questions.",
+      "source_statement": "Mohammad Reza Oboudi, arXiv:1303.3222v1 (13 March 2013), §6, Question 2, p. 15. The preceding paragraph defines the nonincreasing degree sequence. Section 1, pp. 1–2, defines the order, independent sets, independence polynomial and vertex degree."
+    },
+    "dependencies": "Mathlib SimpleGraph.IsTree, SimpleGraph.indepSetFinset and SimpleGraph.degree, finite sums in Polynomial ℝ, and List.ofFn and List.mergeSort.",
+    "domains": "One shared natural number n and two simple graphs on Fin n. Every n-vertex finite simple tree can be relabeled on Fin n, preserving independent-set counts and degrees.",
+    "nonvacuity": "The one-vertex tree paired with itself satisfies both tree premises and polynomial equality. The two ten-vertex trees in Beaton and Cameron, Figure 15 and the following paragraph, satisfy these premises while their maximum degrees differ.",
+    "preparer": "site-publication-c333dc315bad4eb919db6c42519a5cd2c3b8a19d",
+    "reviewer": "site-review-yvhZEV6QN1hqv3bZfGpyjKSxzQvblWm2cd3gU1ciNRk",
+    "source_sha256": "3dd1f24eb44f75bc5c270ae9684d226fb24156e2a0d0928e3c759aa677b4a6a6",
+    "target_digest": "d76b12eea1463c5f1465dbbf504117743635b53bbaad2e6af934b0ea26c62b9f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Reza Oboudi"
+    ],
+    "locator": "§6, Question 2, printed p. 15 (PDF p. 15), immediately following Question 1.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Reza Oboudi posed Question 2 in his 2013 preprint. Iain Beaton and Ben Cameron answered it negatively as Question 4.2 in arXiv:2006.05511v1 (submitted 9 June 2020), §4, pp. 19–20, Figure 15, retained in v2 (2022). Their ten-vertex trees G₁₀ and P₅* have the same independence polynomial 1 + 10x + 36x² + 59x³ + 45x⁴ + 13x⁵, with maximum degrees 4 and 3 respectively. Theorem 4.4 extends this example to an infinite family.",
+    "revision": "c333dc315bad4eb919db6c42519a5cd2c3b8a19d",
+    "sha256": "3dd1f24eb44f75bc5c270ae9684d226fb24156e2a0d0928e3c759aa677b4a6a6"
+  },
+  "source_digest": "3dd1f24eb44f75bc5c270ae9684d226fb24156e2a0d0928e3c759aa677b4a6a6",
+  "sources": {
+    "README.md": {
+      "sha256": "3dd1f24eb44f75bc5c270ae9684d226fb24156e2a0d0928e3c759aa677b4a6a6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Topology.Algebra.Polynomial\n\nopen scoped BigOperators Polynomial\n\n/-- The coefficient of degree r counts the independent vertex sets of size r. -/\nnoncomputable def oboudiIndependencePolynomial {n : ℕ}\n    (G : SimpleGraph (Fin n)) : Polynomial ℝ := by\n  classical\n  exact ∑ r ∈ Finset.range (n + 1),\n    Polynomial.C ((G.indepSetFinset r).card : ℝ) * Polynomial.X ^ r\n\n/-- The list of all vertex degrees, sorted in nonincreasing order with repetitions. -/\nnoncomputable def oboudiDegreeSequence {n : ℕ}\n    (G : SimpleGraph (Fin n)) : List ℕ := by\n  classical\n  exact (List.ofFn (fun v : Fin n => G.degree v)).mergeSort (fun a b => decide (b ≤ a))\n\n/-- Oboudi, arXiv:1303.3222v1, §6, Question 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (T₁ T₂ : SimpleGraph (Fin n)),\n    T₁.IsTree → T₂.IsTree →\n    oboudiIndependencePolynomial T₁ = oboudiIndependencePolynomial T₂ →\n    oboudiDegreeSequence T₁ = oboudiDegreeSequence T₂\n",
+    "state": "preparing",
+    "target_digest": "d76b12eea1463c5f1465dbbf504117743635b53bbaad2e6af934b0ea26c62b9f"
+  },
+  "target_id": "proposition"
+}
