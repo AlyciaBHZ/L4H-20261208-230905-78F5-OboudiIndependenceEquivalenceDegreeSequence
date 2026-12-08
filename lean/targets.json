@@ -24,6 +24,30 @@
           "value": "本题询问独立多项式能否确定树的完整度多重集。Beaton 与 Cameron 的反例表明，独立多项式完全相同的树甚至可以有不同的最大度。"
         }
       },
+      "review": {
+        "boundary_cases": "Mathlib Connected requires a nonempty vertex type, so the tree hypotheses exclude n = 0. The one-vertex tree and equal graphs are included. The coefficient for the empty set is 1 and cardinalities above n are 0.",
+        "correspondence": {
+          "conclusion": "Their complete nonincreasing degree sequences are equal.",
+          "correspondence": "The frozen manuscript and bilingual publication state the same implication. The Lean proposition quantifies over all shared finite orders and all pairs of trees, with exactly the stated polynomial premise and degree-sequence conclusion.",
+          "definitions": "The coefficient of x^r is the number of independent r-vertex subsets, including r = 0. The degree sequence lists all neighbor counts in nonincreasing order with multiplicity.",
+          "hypotheses": "The two graphs are connected and acyclic, have the same finite order, and have equal independence polynomials.",
+          "reviewer": "site-review-yvhZEV6QN1hqv3bZfGpyjKSxzQvblWm2cd3gU1ciNRk",
+          "scope": "Question 2 asks for the full degree sequence under equality of independence polynomials for arbitrary equal-order trees. Question 1 asks for a strict order comparison from lexicographically ordered degree sequences. The comparability, chain-length and starlike conjectures ask distinct questions.",
+          "source_statement": "Mohammad Reza Oboudi, arXiv:1303.3222v1 (13 March 2013), §6, Question 2, p. 15. The preceding paragraph defines the nonincreasing degree sequence. Section 1, pp. 1–2, defines the order, independent sets, independence polynomial and vertex degree."
+        },
+        "dependencies": "Mathlib SimpleGraph.IsTree, SimpleGraph.indepSetFinset and SimpleGraph.degree, finite sums in Polynomial ℝ, and List.ofFn and List.mergeSort.",
+        "domains": "One shared natural number n and two simple graphs on Fin n. Every n-vertex finite simple tree can be relabeled on Fin n, preserving independent-set counts and degrees.",
+        "evidence": {
+          "audit_sha256": "26fb6c38b767ade8b203122ccb5287145322014520356e87e171732eb12dbdc6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "194855f0096feddf63c32bd492080f639073dbad2d14544cf18fab0dde0f8b50"
+        },
+        "nonvacuity": "The one-vertex tree paired with itself satisfies both tree premises and polynomial equality. The two ten-vertex trees in Beaton and Cameron, Figure 15 and the following paragraph, satisfy these premises while their maximum degrees differ.",
+        "preparer": "site-publication-c333dc315bad4eb919db6c42519a5cd2c3b8a19d",
+        "reviewer": "site-review-yvhZEV6QN1hqv3bZfGpyjKSxzQvblWm2cd3gU1ciNRk",
+        "source_sha256": "3dd1f24eb44f75bc5c270ae9684d226fb24156e2a0d0928e3c759aa677b4a6a6",
+        "target_digest": "d76b12eea1463c5f1465dbbf504117743635b53bbaad2e6af934b0ea26c62b9f"
+      },
       "source": {
         "authors": [
           "Mohammad Reza Oboudi"
@@ -34,7 +58,7 @@
         "revision": "c333dc315bad4eb919db6c42519a5cd2c3b8a19d",
         "sha256": "3dd1f24eb44f75bc5c270ae9684d226fb24156e2a0d0928e3c759aa677b4a6a6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d76b12eea1463c5f1465dbbf504117743635b53bbaad2e6af934b0ea26c62b9f"
     }
   }
