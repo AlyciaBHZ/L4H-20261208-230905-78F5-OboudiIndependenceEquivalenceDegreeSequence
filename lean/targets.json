@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-230905-78F5-OboudiIndependenceEquivalenceDegreeSequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $T_1$ and $T_2$ be finite simple trees of order $n$. If their independence polynomials are equal, $I(T_1,x)=I(T_2,x)$, must their nonincreasing degree sequences be equal, $D_{T_1}=D_{T_2}$?",
+          "title": "Oboudi’s Question 2 on degree sequences of independence-equivalent trees",
+          "value": "The question asks whether the independence polynomial determines the full degree multiset of a tree. The counterexample of Beaton and Cameron shows that even the maximum degree can differ between trees with identical independence polynomials."
+        },
+        "zh": {
+          "statement": "对任意正整数 $n$，设 $T_1$ 和 $T_2$ 是两棵 $n$ 阶有限简单树。若它们的独立多项式相等，即 $I(T_1,x)=I(T_2,x)$，它们的非递增度序列是否必定相同，即 $D_{T_1}=D_{T_2}$？",
+          "title": "Oboudi 问题 2：独立等价树的度序列",
+          "value": "本题询问独立多项式能否确定树的完整度多重集。Beaton 与 Cameron 的反例表明，独立多项式完全相同的树甚至可以有不同的最大度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Reza Oboudi"
+        ],
+        "locator": "§6, Question 2, printed p. 15 (PDF p. 15), immediately following Question 1.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Reza Oboudi posed Question 2 in his 2013 preprint. Iain Beaton and Ben Cameron answered it negatively as Question 4.2 in arXiv:2006.05511v1 (submitted 9 June 2020), §4, pp. 19–20, Figure 15, retained in v2 (2022). Their ten-vertex trees G₁₀ and P₅* have the same independence polynomial 1 + 10x + 36x² + 59x³ + 45x⁴ + 13x⁵, with maximum degrees 4 and 3 respectively. Theorem 4.4 extends this example to an infinite family.",
+        "revision": "c333dc315bad4eb919db6c42519a5cd2c3b8a19d",
+        "sha256": "3dd1f24eb44f75bc5c270ae9684d226fb24156e2a0d0928e3c759aa677b4a6a6"
+      },
+      "state": "preparing",
+      "target_digest": "d76b12eea1463c5f1465dbbf504117743635b53bbaad2e6af934b0ea26c62b9f"
+    }
+  }
 }
